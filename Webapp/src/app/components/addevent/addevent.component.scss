@@ -1,0 +1,80 @@
+.event-container {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  text-align: center;
+}
+
+label {
+  margin-top: 10px;
+  display: block;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  background-color: #218838;
+}
+
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.85);  // Off-white for a soft look
+  padding: 1rem 2rem;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  .logo {
+    font-size: 2rem;
+    color: #4A90E2;  // Soft blue for the logo
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 5px #4A90E2;
+    cursor: pointer;
+  }
+
+  .nav-buttons {
+    button {
+      background-color: #4A90E2;  // Soft blue for buttons
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      margin-left: 10px;
+      font-weight: 600;
+      color: #fff;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+
+      &:hover {
+        background-color: #5A9BD5;  // Slightly darker blue on hover
+        transform: scale(1.05);
+      }
+    }
+  }
+}

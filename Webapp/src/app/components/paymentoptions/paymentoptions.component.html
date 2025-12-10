@@ -1,0 +1,61 @@
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+/>
+<nav class="navbar">
+  <div class="logo" (click)="home()">
+    BookMyEvent
+  </div>
+  <div class="nav-buttons">
+    <button class="nav-btn" (click)="home()">
+      <i class="fas fa-home"></i>
+      Home
+    </button>
+    <button class="nav-btn" (click)="profile()">
+      <i class="fas fa-user"></i>
+      Profile
+    </button>
+    <button class="logout-btn" (click)="logout()">
+      <i class="fas fa-sign-out-alt"></i>
+      Logout
+    </button>
+  </div>
+</nav>
+
+<div class="payment-container">
+  <h2>
+    <i class="fas fa-credit-card"></i>
+    Select Payment Method
+  </h2>
+
+  <div class="payment-options">
+    <label>
+      <input
+        type="radio"
+        name="paymentMethod"
+        value="Cash on Delivery"
+        [(ngModel)]="selectedPayment"
+      />
+      Cash on Delivery
+    </label>
+
+    <label>
+      <input
+        type="radio"
+        name="paymentMethod"
+        value="Online Payment"
+        [(ngModel)]="selectedPayment"
+        disabled
+      />
+      Online Payment
+    </label>
+  </div>
+<br>
+
+  <p>NOTE:ONLINE BOOKING IS NOT AVAILABLE DUE TO ISSUES</p>
+
+  <button class="confirm-btn" (click)="confirmBooking()">
+    <i class="fas fa-check-circle"></i>
+    Book Now
+  </button>
+</div>

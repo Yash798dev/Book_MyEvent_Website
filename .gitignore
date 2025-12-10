@@ -1,0 +1,15 @@
+Noto_Sans/
+node_modules/
+.DS_Store
+backend/node_modules/
+Webapp/node_modules/
+backend/.env
+backend/tickets/
+backend/uploads/
+Webapp/.angular/
+Webapp/dist/
+Webapp/node_modules/
+Webapp/src/environments/environment.prod.ts
+Webapp/src/environments/environment.ts
+.vscode/
+Webapp/src/assets/

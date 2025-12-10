@@ -1,0 +1,382 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body, html {
+  height: 100%;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+.home-container {
+  color: #333333;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;  // Ensure full viewport height
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;  // Ensures the video fully covers the section
+  z-index: -1;
+}
+
+.overlay {
+  background: rgba(0, 0, 0, 0.4);  // Subtle dark overlay to enhance text contrast
+  padding: 40px 80px;  // Increased width, decreased height
+  max-width: 1200px;  // Set max-width for the overlay to make it more contained
+  margin: auto;  // Center the overlay horizontally
+  text-align: center;
+  backdrop-filter: blur(5px);
+  color: #fff;
+  border-radius: 10px;
+  width: 90%;
+  z-index: 1;  // Ensure the overlay stays above the video
+  position: absolute;  // Make overlay position absolute within its parent container
+  top: 50%;  // Center the overlay vertically
+  left: 50%;  // Center the overlay horizontally
+  transform: translate(-50%, -50%);  // Offset by 50% of its own width and height to center it
+
+  h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.4);  // Subtle glowing text shadow
+    color: #ec27b1;  // Soft blue
+  }
+
+  p {
+    font-size: 1.4rem;
+    margin-top: 1rem;
+    color: #D8D8D8;
+  }
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.85);  // Off-white for a soft look
+  padding: 1rem 2rem;
+  font-weight: bold;
+  top: 0;
+  z-index: 10;
+
+  .logo {
+    font-size: 2rem;
+    color: #4A90E2;  // Soft blue for the logo
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 5px #4A90E2;
+    cursor: pointer;
+  }
+
+
+
+  .nav-buttons {
+    button {
+      background-color: #4A90E2;  // Soft blue for buttons
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      margin-left: 10px;
+      font-weight: 600;
+      color: #fff;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+
+      &:hover {
+        background-color: #5A9BD5;  // Slightly darker blue on hover
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+
+.search-container {
+  margin-top: 2rem;
+
+  .search-box {
+    padding: 15px;
+    width: 400px;
+    border-radius: 50px;
+    border: none;
+    font-size: 1rem;
+    color: black;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    transition: 0.3s;
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 30px #4A90E2;  // Soft blue glow on focus
+    }
+  }
+}
+
+.trending-events, .events, .upcoming-events, .categories, .cta {
+  padding: 30px 30px;
+  background-color: #f2f2f2;  // Soft grey background for sections
+  color: #333;
+  text-align: center;
+
+  h2 {
+    font-size: 2.2rem;
+    color: #4A90E2;  // Soft blue headings
+    margin-bottom: 30px;
+  }
+}
+
+.event-cards, .event-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.event-card {
+  background: #E0E0E0;  // Light grey background for event cards
+  border-radius: 20px;
+  padding: 20px;
+  width: 270px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+
+  &:hover {
+    transform: translateY(-15px);  // Lift effect on hover
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    background-color: #D1D1D1;  // Slight darker shade on hover
+  }
+
+  img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    color: #333;
+    margin-top: 15px;
+  }
+
+  p {
+    font-size: 1rem;
+    color: #666;
+    margin-top: 8px;
+  }
+
+  button {
+    background-color: #4A90E2;  // Soft blue button color
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #5A9BD5;  // Hover color slightly darker
+    }
+  }
+}
+
+.category-buttons button {
+  background-color: #4A90E2;  // Soft blue for category buttons
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  margin: 10px;
+  font-weight: 600;
+  transition: background 0.3s;
+
+  &.active, &:hover {
+    background-color: #3de490;
+  }
+}
+
+.cta {
+  background: #E0E0E0;  // Soft grey background for CTA
+  color: #333;
+  padding: 80px 20px;
+
+  button {
+    background-color: #fff;
+    color: #4A90E2;  // Soft blue for CTA button
+    font-weight: bold;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #f7f7f7;
+    }
+  }
+}
+
+.footer {
+  background-color: #333333;  // Dark grey footer background
+  color: white;
+  padding-top: 50px;
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 0 40px;
+
+    .footer-section {
+      flex: 1;
+      min-width: 250px;
+      margin-bottom: 20px;
+
+      h2, h3 {
+        color: #4A90E2;
+      }
+
+      p, li {
+        font-size: 0.95rem;
+        color: #bbb;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+
+        li {
+          margin: 5px 0;
+
+          a {
+            text-decoration: none;
+            color: #bbb;
+
+            &:hover {
+              color: #fff;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid #444;
+    font-size: 0.85rem;
+    color: #aaa;
+  }
+}
+
+.search-container {
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-left: 450px;
+  margin-top: 45px;
+}
+
+// 🔍 Search Box Styling
+.search-box {
+  width: 300px;
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: 2px solid #ff5722;
+  text-align: center;
+  transition: all 0.6s ease-in-out;
+}
+
+// ✅ Moves to Top with Rotation + Scale Effect
+.search-box.active {
+  position: absolute;
+  top: 10%;
+  transform: rotate(360deg) scale(1.2);
+  transition: top 0.8s ease-in-out, transform 1s ease-in-out;
+}
+
+
+.footer-section {
+  flex: 1;
+  min-width: 200px;
+
+  h2, h3 {
+    color: #ffffff;
+    margin-bottom: 15px;
+  }
+
+  p, a {
+    color: #ccc;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    li {
+      margin-bottom: 10px;
+    }
+  }
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+
+  a {
+    color: #ffffff;
+    background: #333;
+    padding: 10px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: #007bff;
+      color: #fff;
+    }
+  }
+
+
+  .logoimagefooter{
+    height: 40px;
+    width: 40px;
+  }
+  .logoimagefooter1{
+    height: 55px;
+    width: 55px;
+  }
+  .logoimagefooter2{
+    height: 35px;
+    width: 35px;
+  }
+}
+

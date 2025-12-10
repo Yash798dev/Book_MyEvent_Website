@@ -1,0 +1,70 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+</head>
+<body id="container2">
+  <video
+  #bgVideo
+  id="bg-video"
+  autoplay
+  muted
+  loop
+  playsinline
+>
+  <source src="../../../assets/images/videos/2141798-uhd_3840_2160_25fps.mp4" type="video/mp4" />
+  Your browser does not support the video tag.
+</video>
+
+    <div>
+        <div >
+             <form [formGroup]="loginForm" class="container">
+                  <h2>Login</h2>
+                  <div class="mb-1">
+                    <mat-form-field >
+                        <mat-label for="email">Email</mat-label>
+                        <input type="email" formControlName="email" matInput required placeholder="Enter your email"
+                               [attr.aria-invalid]="email?.invalid ? 'true' : 'false'">
+                    </mat-form-field>
+                    <div *ngIf="(email?.touched || isSubmitted) && email?.invalid" class="text-red-500 text-sm mt-0.1">
+                        Please fill the email.
+                    </div>
+                </div>
+
+                <div class="mb-1">
+                    <mat-form-field >
+                        <mat-label for="password">Password</mat-label>
+                        <input type="password" formControlName="password" matInput required placeholder="Enter your password"
+                               [attr.aria-invalid]="password?.invalid ? 'true' : 'false'">
+                    </mat-form-field>
+                    <div *ngIf="(password?.touched || isSubmitted) && password?.invalid" class="text-red-500 text-sm mt-0.1">
+                        Please fill the password.
+                    </div>
+                </div>
+
+                <div *ngIf="errorMessage" class="text-red-500 text-sm mt-0.1">
+                    {{ errorMessage }}
+                </div>
+
+                <div class="mb-4">
+                    <button type="submit" (click)="login()"
+                            >
+                        Login
+                    </button>
+                    <div id="googleBtn" style="margin-top: 20px;"></div>
+                </div>
+
+                <div *ngIf="!isSuspended" class="text-center">
+                    <a href="http://localhost:4200/forgotpassword" >Forgot Password?</a>
+                    <p>Don't have an account? <a href="http://localhost:4200/register" >Sign Up</a></p>
+                </div>
+            </form>
+
+
+        </div>
+    </div>
+</body>
+</html>

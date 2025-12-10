@@ -1,0 +1,246 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600&family=Oswald:wght@500&family=Raleway:wght@600&display=swap');
+
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+  position: relative;
+  font-family: 'Lato', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Floating decorative blobs */
+:host::before,
+:host::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.3;
+  filter: blur(100px);
+  z-index: 0;
+}
+:host::before {
+  width: 450px;
+  height: 450px;
+  background: #ffffff;
+  top: -100px;
+  left: -150px;
+}
+:host::after {
+  width: 400px;
+  height: 400px;
+  background: #ffffff;
+  bottom: -150px;
+  right: -150px;
+}
+
+/* Navigation buttons */
+.nav-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+
+  button {
+    padding: 0.6rem 1.4rem;
+    border: none;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.3);
+    color: #fff;
+    font-weight: bold;
+    font-family: 'Raleway', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    &.logout-btn {
+      background: rgba(255, 99, 99, 0.3);
+
+      &:hover {
+        background: rgba(255, 99, 99, 0.4);
+      }
+    }
+  }
+}
+
+/* Profile Container */
+.profile-container {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 80vw;
+  margin: 0 auto;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+  position: relative;
+
+  h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    color: #2d3748;
+  }
+
+  p {
+    color: #4a5568;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  h2, p {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Sections */
+.section {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+  h3 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: #2d3748;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 3px;
+      background: #8ec5fc;
+      margin-top: 6px;
+      border-radius: 2px;
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      background: #f7fafc;
+      border-left: 4px solid #a18cd1;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      strong {
+        font-family: 'Oswald', sans-serif;
+        font-size: 1.1rem;
+        color: #1a202c;
+        display: block;
+        margin-bottom: 0.4rem;
+      }
+
+      span, p {
+        color: #4a5568;
+        font-size: 0.95rem;
+        margin: 0.3rem 0;
+      }
+
+      /* Status badge styling */
+      .status-badge {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        font-size: 0.8rem;
+        border-radius: 4px;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-family: 'Raleway', sans-serif;
+        margin-bottom: 0.4rem;
+      }
+
+      .approved {
+        background-color: #48bb78;
+        color: #fff;
+      }
+
+      .pending {
+        background-color: #ecc94b;
+        color: #1a202c;
+      }
+
+      .rejected {
+        background-color: #f56565;
+        color: #fff;
+      }
+    }
+  }
+}
+
+/* No data template */
+ng-template, .no-data {
+  text-align: center;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #a0aec0;
+  padding-top: 1rem;
+}
+
+/* Loading state */
+ng-template#loading {
+  text-align: center;
+  padding: 2rem;
+  color: #4a5568;
+  font-style: italic;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  max-width: 800px;
+  margin: 2rem auto;
+  font-family: 'Lato', sans-serif;
+}
+
+.logobook{
+
+    font-size: 2rem;
+    color: #d815a7;  // Soft blue for the logo
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 5px #4A90E2;
+    cursor: pointer;
+    margin-right: 950px;
+  }
+
+  .buttonupdate{
+    width: 200px;
+    height: 50px;
+    background-color: #29292e;
+    color: #f56565;
+    margin-left: 550px;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 2px #c05ab2;
+    font-weight: bolder;
+    font-size:20px;
+    cursor: pointer;
+    border-radius: 12px;
+  }
+

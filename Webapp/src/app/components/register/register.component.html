@@ -1,0 +1,118 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration </title>
+</head>
+<body id="container1">
+  <video
+  #bgVideo
+  id="bg-video"
+  autoplay
+  muted
+  loop
+  playsinline
+>
+  <source src="../../../assets/images/videos/2141798-uhd_3840_2160_25fps.mp4" type="video/mp4" />
+  Your browser does not support the video tag.
+</video>
+
+    <div >
+        <div >
+            <form [formGroup]="registerForm" class="container">
+              <h4>
+                Register here
+            </h4>
+
+                <div>
+                    <mat-form-field style="width: 100%;">
+                        <mat-label for="name">Name</mat-label>
+                        <input type="text" formControlName="name" matInput required>
+                    </mat-form-field>
+                    <div *ngIf="isSubmitted && registerForm.get('name')?.invalid" style="color: red; font-size: 12px;">
+                        Please fill the name.
+                    </div>
+                </div>
+
+                <div>
+                    <mat-form-field style="width: 100%;">
+                        <mat-label for="email">Email</mat-label>
+                        <input type="email" formControlName="email" matInput required>
+                    </mat-form-field>
+                    <div *ngIf="isSubmitted && registerForm.get('email')?.invalid" style="color: red; font-size: 12px;">
+                        Please fill the email.
+                    </div>
+                </div>
+
+                <div>
+                    <mat-form-field style="width: 100%;">
+                        <mat-label for="password">Password</mat-label>
+                        <input type="password" formControlName="password" matInput required>
+                    </mat-form-field>
+                    <div *ngIf="isSubmitted && registerForm.get('password')?.invalid" style="color: red; font-size: 12px;">
+                        Password must be at least 5 characters long.
+                    </div>
+                </div>
+                <div>
+                    <mat-form-field style="width: 100%;">
+                        <mat-label for="confirmPassword">Confirm Password</mat-label>
+                        <input type="password" formControlName="confirmPassword" matInput required>
+                    </mat-form-field>
+                    <div *ngIf="isSubmitted && registerForm.get('confirmPassword')?.invalid" style="color: red; font-size: 12px;">
+                        Please confirm your password.
+                    </div>
+                    <div *ngIf="isSubmitted && registerForm.errors?.['passwordMismatch']" style="color: red; font-size: 12px;">
+                        Passwords do not match.
+                    </div>
+                </div>
+
+
+                <div *ngIf="successMessage" style="color:black; font-size: 15px; text-align: center; margin-top: 20px;font-weight: bold;">
+                    {{ successMessage }}
+                </div>
+
+                <div>
+                    <button (click)="register()" type="button"
+                            >Register
+                    </button>
+                    <button (click)="login()" type="button"
+                            >Login
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        class RegisterComponent {
+            isSubmitted = false;
+
+            registerForm = {
+                get: (field) => ({
+                    invalid: this[field]?.length === 0 || (field === 'password' && this[field]?.length < 5),
+                    touched: true
+                }),
+                name: '',
+                email: '',
+                password: ''
+            };
+
+            register() {
+                this.isSubmitted = true;
+                const { name, email, password } = this.registerForm;
+                if (!name || !email || password.length < 5) {
+                    alert('Please fill out all fields correctly.');
+                    return;
+                }
+                alert('Registration successful!');
+            }
+        }
+
+        const app = new RegisterComponent();
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+/>
+<nav class="navbar">
+  <!-- Logo with ticket icon -->
+  <div class="logo" (click)="home()">
+    BookMyEvent
+  </div>
+
+  <div class="nav-buttons">
+    <button class="nav-btn" (click)="home()">
+      <i class="fas fa-home"></i>
+      Home
+    </button>
+    <button class="nav-btn" (click)="profile()">
+      <i class="fas fa-user"></i>
+      Profile
+    </button>
+    <button class="logout-btn" (click)="logout()">
+      <i class="fas fa-sign-out-alt"></i>
+      Logout
+    </button>
+  </div>
+</nav>
+
+<div class="search-container">
+  <h2>
+    <i class="fas fa-search"></i>
+    Find Your Perfect Event
+  </h2>
+
+  <div class="filters">
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      (input)="onSearchInput()"
+      placeholder="Search by title, description, location..."
+      class="search-box"
+    />
+
+    <input
+  type="date"
+  class="form-control"
+  [(ngModel)]="selectedDate"
+  (change)="onDateChange()"
+  pattern="\d{4}-\d{2}-\d{2}"
+/>
+
+
+<div class="filter-section">
+  <label for="ticketPrice">Max Ticket Price: ₹{{ selectedPrice }}</label>
+  <input
+    type="range"
+    id="ticketPrice"
+    min="0" max="3000" step="2"
+    [(ngModel)]="selectedPrice"
+    (change)="fetchEvents()"
+  />
+</div>
+
+  <div *ngIf="isLoading" class="loading">
+    <i class="fas fa-spinner fa-spin"></i>
+    Loading events...
+  </div>
+  <div *ngIf="errorMessage" class="error">
+    <i class="fas fa-exclamation-triangle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <div class="event-grid">
+    <div *ngFor="let event of events" class="event-card">
+      <img
+        [src]="event.image"
+        alt="Event Image"
+        class="event-image"
+      />
+      <div class="event-info">
+        <h3>
+          {{ event.eventTitle }}
+        </h3>
+        <p>
+          {{ event.description }}
+        </p>
+        <p>
+          <i class="fas fa-map-marker-alt"></i>
+          <strong>Location:</strong> {{ event.location }}
+        </p>
+        <p>
+          <i class="fas fa-calendar-day"></i>
+          <strong>Date:</strong> {{ event.eventDate | date: 'longDate' }}
+        </p>
+        <p>
+          <i class="fas fa-ticket-alt"></i>
+          <strong>Price:</strong> ₹{{ event.ticketPrice }}
+        </p>
+        <button (click)="bookEvent(event._id)" class="book-btn">
+          Book Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="events.length === 0 && !isLoading" class="no-events">
+    <i class="fas fa-frown"></i>
+    No events found matching your criteria.
+  </div>
+</div>

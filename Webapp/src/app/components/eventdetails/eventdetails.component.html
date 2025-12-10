@@ -1,0 +1,59 @@
+
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+/>
+<nav class="navbar">
+  <div class="logo" (click)="home()">BookMyEvent</div>
+  <div class="nav-buttons">
+    <button class="nav-btn" (click)="home()"><i class="fas fa-home"></i> Home</button>
+    <button class="nav-btn" (click)="profile()"><i class="fas fa-user"></i> Profile</button>
+    <button class="logout-btn" (click)="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+</nav>
+<div *ngIf="event; else loading" class="event-details-container">
+  <div class="left-section">
+    <div class="imageee" >
+    <div class="event-image">
+      <img [src]="event.image" alt="Event Image" />
+    </div>
+    <div class="event-info">
+      <h2>{{ event.eventTitle }}</h2>
+      <p><strong>Date:</strong> {{ event.eventDate | date: 'fullDate' }}</p>
+      <p><strong>Location:</strong> {{ event.location }}</p>
+      <p><strong>Description:</strong> {{ event.description }}</p>
+      <p><strong> Total Seats:</strong> {{ event.totalSeats }}</p>
+    </div>
+  </div>
+</div>
+  <div class="right-section">
+    <h3><i class="fas fa-couch"></i>  Select Your Seats</h3>
+    <div class="seat-selection">
+      <div
+        *ngFor="let seat of seatArray; let i = index"
+        class="seat"
+        [ngClass]="{
+          'available': !seat.booked && !seat.selected,
+          'booked': seat.booked,
+          'selected': seat.selected
+        }"
+        (click)="toggleSeatSelection(i)">
+        {{ i + 1 }}
+      </div>
+    </div>
+
+    <div class="price-section">
+      <p>Total Price: ₹{{ selectedSeats.length * event.ticketPrice }}</p>
+    </div>
+
+    <button class="book-btn" (click)="confirmBooking()">Confirm Booking</button>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p>Loading event details...</p>
+</ng-template>
+
+
+
+

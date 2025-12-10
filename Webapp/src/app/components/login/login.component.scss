@@ -1,0 +1,156 @@
+
+#container2 {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Lora', serif; /* Elegant and readable serif font */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+
+  video#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(0.5) saturate(120%);
+    pointer-events: none;
+  }
+}
+
+form.container {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 25px; /* Slightly rounded edges */
+  padding: 4rem 4rem; /* Adjusted padding for better visual balance */
+  max-width: 120%;
+  height: 550px; /* Decreased height for a more compact form */
+  width:500px; /* Width is 85% of the container's width for a responsive design */
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(12px);
+  color: white;
+  animation: slideFadeIn 1.5s ease both;
+  display: flex;
+  flex-direction: column;
+
+
+  mat-form-field {
+    width: 100%;
+    transition: all 0.3s ease-in-out;
+
+    input {
+      color: #0f0f0f;
+      font-family: 'Open Sans', sans-serif; /* Clean sans-serif font for inputs */
+      font-size: 1rem;
+    }
+
+    &:hover,
+    &:focus-within {
+      transform: scale(1.03);
+    }
+  }
+
+  button {
+    transition: all 0.4s ease;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    border: none;
+    font-weight: 600;
+    font-size: 1.4rem;
+    padding: 0.6rem;
+    border-radius: 10px;
+    margin-left: 90px;
+    width: 170px;
+    height: 55px;
+    &:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(106, 17, 203, 0.6);
+    }
+  }
+
+  a {
+    color: #080808;
+    transition: all 0.3s ease;
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 30px;
+
+    &:hover {
+      color: #d0aceb;
+      text-shadow: 0 0 3px rgba(255, 255, 255, 0.6);
+    }
+  }
+
+  .text-red-500 {
+    color: #ec1010;
+    font-size: 1.2rem;
+  }
+
+  .text-center {
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+}
+
+h2 {
+  font-family: 'Merriweather', serif; /* Elegant serif font for the heading */
+  font-size: 55px;
+  font-weight: 700;
+  color: rgb(20, 19, 19);
+  margin-bottom: 1.5rem;
+  animation: fadeIn 2s ease-in;
+  margin-left: 110px;
+}
+
+// Animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// Responsive tweak for mobile devices
+@media (max-width: 600px) {
+  form.container {
+    padding: 2rem;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+  }
+}
+
+
+#bg-video {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  z-index: -3;
+  object-fit: cover;
+  filter: brightness(0.6);
+  pointer-events: none;
+
+}

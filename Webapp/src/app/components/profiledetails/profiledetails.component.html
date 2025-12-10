@@ -1,0 +1,112 @@
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+/>
+
+
+<!-- Navbar buttons with icons -->
+<div class="nav-buttons">
+  <div class="logobook" (click)="home()">BookMyEvent</div>
+  <button class="nav-btn" (click)="home()">
+    <i class="fas fa-home"></i> Home
+  </button>
+  <button class="logout-btn" (click)="logout()">
+    <i class="fas fa-sign-out-alt"></i> Logout
+  </button>
+</div>
+
+<!-- Profile card -->
+<div class="profile-container" *ngIf="userData; else loading">
+  <!-- Header with user icon -->
+  <h2>
+    <i class="fas fa-user-circle"></i>
+    Welcome, {{ userData.name }}
+  </h2>
+  <p >
+    <i class="fas fa-envelope"></i>
+    <strong>Email:</strong> {{ userData.email }}
+    <button (click)="goToUpdatePassword()" class="buttonupdate">UpdatePassword</button>
+  </p>
+
+
+  <!-- Booked Tickets section -->
+  <section class="section">
+    <h3>
+      <i class="fas fa-ticket-alt"></i>
+      Your Booked Tickets
+    </h3>
+    <div *ngIf="bookedTickets.length > 0; else noBookings">
+      <ul>
+        <li *ngFor="let b of bookedTickets">
+          <i class="fas fa-calendar-alt"></i>
+          <strong>{{ b.eventTitle }}</strong><br />
+          <i class="far fa-clock"></i>
+          Date: {{ b.eventDate | date:'fullDate' }}<br />
+          <i class="fas fa-map-marker-alt"></i>
+          Location: {{ b.location }}<br />
+          <i class="fas fa-chair"></i>
+          Seats: {{ b.seats.join(', ') }}
+        </li>
+      </ul>
+    </div>
+    <ng-template #noBookings>
+      <p>
+        <i class="fas fa-ban"></i>
+        You haven't booked any tickets yet.
+      </p>
+    </ng-template>
+  </section>
+
+  <!-- Event Requests section -->
+  <section class="section">
+    <h3>
+      <i class="fas fa-clipboard-list"></i>
+      Your Event Requests
+    </h3>
+    <div *ngIf="eventRequests.length > 0; else noRequests">
+      <ul>
+        <li *ngFor="let r of eventRequests" [ngClass]="r.status.toLowerCase()">
+          <i class="fas fa-file-alt"></i>
+          <strong>{{ r.eventName }}</strong>
+
+          <!-- status badge with icon -->
+          <span
+            class="status-badge"
+            [ngClass]="{
+              'approved': r.status === 'Approved',
+              'pending':  r.status === 'Pending',
+              'rejected': r.status === 'Rejected'
+            }"
+          >
+            <i
+              [ngClass]="{
+                'fas fa-check-circle':     r.status === 'Approved',
+                'fas fa-hourglass-half':   r.status === 'Pending',
+                'fas fa-times-circle':     r.status === 'Rejected'
+              }"
+            ></i>
+            {{ r.status }}
+          </span>
+          <br />
+          <i class="fas fa-calendar-check"></i>
+          Requested on: {{ r.createdAt | date:'mediumDate' }}<br />
+
+        </li>
+      </ul>
+    </div>
+    <ng-template #noRequests>
+      <p>
+        <i class="fas fa-exclamation-circle"></i>
+        No event requests submitted yet.
+      </p>
+    </ng-template>
+  </section>
+</div>
+
+<!-- Loading state -->
+<ng-template #loading>
+  <p>
+    <i class="fas fa-spinner fa-spin"></i>
+    Loading profile…
+  </p>
+</ng-template>

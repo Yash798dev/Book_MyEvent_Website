@@ -1,0 +1,40 @@
+<nav class="navbar">
+  <div class="logo" (click)="home()">BookMyEvent</div>
+  <div class="nav-buttons">
+    <button class="nav-btn" (click)="home()">Home</button>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</nav>
+<div class="event-container">
+  <h2>Add Event Details</h2>
+  <label>Email</label>
+  <input type="email" [(ngModel)]="email" required />
+  <label>Event Title</label>
+  <input type="text" [(ngModel)]="eventTitle" required />
+  <button (click)="checkApproval()">Check Approval</button>
+  <p *ngIf="message" [ngClass]="{'success': isApproved, 'error': !isApproved}">{{ message }}</p>
+  <div *ngIf="isApproved">
+    <label>Description</label>
+    <textarea [(ngModel)]="description" required></textarea>
+    <label>Ticket Price</label>
+    <input type="number" [(ngModel)]="ticketPrice" required />
+    <label>Location</label>
+    <input type="text" [(ngModel)]="location" required />
+    <label>Total Seats</label>
+    <input type="number" [(ngModel)]="totalSeats" required />
+    <label>Event Date</label>
+    <input type="date" [(ngModel)]="eventDate" required />
+    <label for="category">Category</label>
+<select id="category" [(ngModel)]="category" required>
+  <option value="" disabled selected>Select a category</option>
+  <option value="Music">Music</option>
+  <option value="Technology">Tech</option>
+  <option value="Sports">Sports</option>
+  <option value="Education">Education</option>
+  <option value="Others">Others</option>
+</select>
+    <label>Upload Image</label>
+    <input type="file" (change)="onFileSelected($event)" required />
+    <button (click)="addEvent()">Add Event</button>
+  </div>
+</div>

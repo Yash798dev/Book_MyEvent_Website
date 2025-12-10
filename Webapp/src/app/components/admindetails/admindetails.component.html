@@ -1,0 +1,70 @@
+<nav class="admin-navbar">
+  <div class="logo">Admin Panel</div>
+  <ul>
+    <li (click)="navigateTo('users')" [ngClass]="{ 'active': activeTab === 'users' }">Users</li>
+    <li (click)="navigateTo('events')" [ngClass]="{ 'active': activeTab === 'events' }">Events</li>
+  </ul>
+  <button class="logout-btn" (click)="logout()">Logout</button>
+</nav>
+<div *ngIf="activeTab === 'users'" class="users-container">
+  <h2>All Users</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Admin</th>
+        <th>Suspended</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users; let i = index">
+        <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.isAdmin ? '✅ Yes' : '❌ No' }}</td>
+        <td>{{ user.isSuspended ? '⚠️ Suspended' : '✔️ Active' }}</td>
+        <td><button (click)="suspendUser(user._id)">Suspend</button></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="pagination">
+    <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">Previous</button>
+    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+    <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+  </div>
+</div>
+<div *ngIf="activeTab === 'events'" class="event-details-container">
+  <h2>Event Approvals</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Name</th>
+        <th>Event Name</th>
+        <th>Event Details</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let event of eventApprovals">
+        <td>{{ event.email }}</td>
+        <td>{{ event.name }}</td>
+        <td>{{ event.eventName }}</td>
+        <td [ngClass]="{
+          'pending': event.status === 'Pending',
+          'approved': event.status === 'Approved',
+          'rejected': event.status === 'Rejected'
+        }">
+          {{ event.status }}
+        </td>
+        <td>
+          <button (click)="updateStatus(event._id, 'Approved')" [disabled]="event.status !== 'Pending'">Approve</button>
+          <button (click)="updateStatus(event._id, 'Rejected')" [disabled]="event.status !== 'Pending'">Reject</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
